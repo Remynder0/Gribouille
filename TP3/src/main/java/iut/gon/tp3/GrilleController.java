@@ -26,8 +26,11 @@ public class GrilleController implements Initializable {
         grille.setStyle("-fx-background-color: seashell");
         for (int lg = 0; lg < 3; lg++) {
             for (int col = 0; col < 3; col++) {
-                Label l = new Label(model.getCase(lg, col));
-                l.setOnMouseClicked(event -> l.setText("Bonjour"));
+                Label l = new Label();
+                final int row = lg;
+                final int column = col;
+                l.textProperty().bind(model.getCase(row, column));
+                l.setOnMouseClicked(event -> model.setCase(row, column, "Bonjour"));
                 l.setAlignment(Pos.CENTER);
                 l.setMaxWidth(100);
                 l.setMaxHeight(100);
