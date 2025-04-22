@@ -9,19 +9,24 @@ import javafx.fxml.Initializable;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-
 public class GrilleController implements Initializable {
+
     @FXML
     private GridPane grille;
 
     private Label[][] labels = new Label[3][3];
+    private GrilleModel model;
+
+    public GrilleController(GrilleModel model) {
+        this.model = model;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         grille.setStyle("-fx-background-color: seashell");
         for (int lg = 0; lg < 3; lg++) {
             for (int col = 0; col < 3; col++) {
-                Label l = new Label(String.format("L%dC%d", lg, col));
+                Label l = new Label(model.getCase(lg, col));
                 l.setOnMouseClicked(event -> l.setText("Bonjour"));
                 l.setAlignment(Pos.CENTER);
                 l.setMaxWidth(100);
