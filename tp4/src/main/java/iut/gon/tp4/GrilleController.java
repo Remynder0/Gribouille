@@ -9,6 +9,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.MenuBar;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -32,6 +33,7 @@ public class GrilleController implements Initializable {
   private @FXML GridPane grille;
   private @FXML HBox statut;
   private @FXML Label joueur;
+  private @FXML MenuBar menusInclude;
 
   private Label[][] contenu = new Label[3][3];
 
@@ -52,6 +54,11 @@ public class GrilleController implements Initializable {
         label.setFont(Font.font(24));
       }
     joueur.textProperty().bind(modele.texteJoueur);
+    FXMLLoader loader = (FXMLLoader) menusInclude.getProperties().get("javafx.fxml.FXMLLoader");
+    if (loader != null) {
+      MenusController menusController = loader.getController();
+      menusController.setParams(modele, scores);
+    }
   }
 
   public void joueCase(int lg, int col) {

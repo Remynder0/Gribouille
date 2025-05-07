@@ -30,19 +30,9 @@
          </padding>
       </GridPane>
    </center>
-   <top>
-      <MenuBar BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="Jeu">
-            <items>
-                <MenuItem mnemonicParsing="false" onAction="#onMenuNouvelle" text="Nouvelle" />
-                <MenuItem mnemonicParsing="false" onAction="#onMenuTable" text="Scores" />
-                <MenuItem mnemonicParsing="false" onAction="#onMenuQuitter" text="Quitter" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
-   </top>
+    <top>
+        <fx:include source="menus.fxml" fx:id="menusInclude"/>
+    </top>
     <bottom>
         <HBox fx:id="statut" alignment="CENTER">
             <Label text="Joueur "/>
