@@ -11,9 +11,11 @@ import java.io.IOException;
 public class Morpion extends Application {
   @Override
   public void start(Stage stage) throws IOException {
+    Scores scores = new Scores();
+
     FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("grille.fxml"));
 
-    GrilleController controller = new GrilleController();
+    GrilleController controller = new GrilleController(scores);
     fxmlLoader.setController(controller);
     Scene scene = new Scene(fxmlLoader.load(), 800, 600);
 
