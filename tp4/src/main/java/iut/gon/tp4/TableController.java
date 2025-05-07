@@ -21,6 +21,14 @@ public class TableController {
 
   public void onFermer(ActionEvent event) {
     //TODO appeler la grille
+    try {
+      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("grille.fxml"));
+      GrilleController controller = new GrilleController(scores);
+      fxmlLoader.setController(controller);
+      table.getScene().setRoot(fxmlLoader.load());
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
 
   public void onReinit(ActionEvent event) {
