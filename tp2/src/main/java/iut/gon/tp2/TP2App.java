@@ -46,6 +46,19 @@ public class TP2App extends Application {
   private void prepareFermeture(Stage stage) {
     stage.setOnCloseRequest(event -> {
       //TODO confirmer ou consommer l'événement
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation");
+        alert.setHeaderText("Êtes-vous sûr de vouloir quitter ?");
+        ButtonType okButton = new ButtonType("Yes");
+        ButtonType cancelButton = new ButtonType("No");
+        alert.getButtonTypes().setAll(okButton, cancelButton);
+        alert.showAndWait().ifPresent(response -> {
+          if (response == okButton) {
+            Platform.exit();
+          } else {
+            event.consume();
+          }
+        });
     });
   }
 
@@ -99,7 +112,9 @@ public class TP2App extends Application {
     MenuItem item1 = new MenuItem("_Quitter");
     MenuItem item2 = new MenuItem("_A propos");
 
-    item1.addEventHandler(ActionEvent.ACTION, event -> Platform.exit());
+    item1.addEventHandler(ActionEvent.ACTION, event -> {
+        Platform.exit();
+    });
     item2.addEventHandler(ActionEvent.ACTION, event -> {
       Alert alert = new Alert(Alert.AlertType.NONE);
       ButtonType close = ButtonType.CLOSE;
