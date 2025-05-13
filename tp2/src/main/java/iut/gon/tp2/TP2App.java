@@ -12,6 +12,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 public class TP2App extends Application {
 
@@ -98,6 +100,9 @@ public class TP2App extends Application {
    */
   private void prepareListe() {
     //TODO active le bouton "Ajouter tout"
+    List<String> itemsToAdd = Arrays.asList("Item 1", "Item 2", "Item 3", "Item 4");
+    gauche.getItems().addAll(itemsToAdd);
+    ajouteTout.setDisable(false);
   }
 
   private void extraitIds(Scene scene) {
