@@ -71,6 +71,25 @@ public class TP2App extends Application {
   /** Prépare les menus et leurs événements */
   private void prepareMenus(MenuBar menus) {
     //TODO Remplir la barre de menus
+    Menu menu1 = new Menu("_Fichier");
+    Menu menu2 = new Menu("_Aide");
+    MenuItem item1 = new MenuItem("_Quitter");
+    MenuItem item2 = new MenuItem("_A propos");
+
+    item1.addEventHandler(ActionEvent.ACTION, event -> Platform.exit());
+    item2.addEventHandler(ActionEvent.ACTION, event -> {
+      Alert alert = new Alert(Alert.AlertType.NONE);
+      ButtonType close = ButtonType.CLOSE;
+      alert.setTitle("Fait par...vous!");
+      alert.getButtonTypes().setAll(close);
+
+      alert.show();
+    });
+
+    menu1.getItems().addAll(item1);
+    menu2.getItems().addAll(item2);
+
+    menus.getMenus().addAll(menu1, menu2);
   }
 
   /**
