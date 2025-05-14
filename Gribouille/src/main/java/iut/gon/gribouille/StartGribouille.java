@@ -25,13 +25,6 @@ public class StartGribouille extends Application {
         stage.setScene(scene);
         stage.show();
 
-        // Récup du Canvas et ajout EventHandler
-        Canvas dessin = controller.dessin;
-        if (dessin != null) {
-            dessin.setOnMousePressed(controller::handleMousePressed);
-            dessin.setOnMouseDragged(event -> controller.handleMouseDragged(event, dessin));
-        }
-
 
         // Interception de la fermeture de la fenêtre
         stage.setOnCloseRequest(event -> {

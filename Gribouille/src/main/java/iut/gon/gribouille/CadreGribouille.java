@@ -98,14 +98,15 @@ public class CadreGribouille implements Initializable {
 
 
 
-
-    void handleMousePressed(MouseEvent event) {
+    @FXML
+    public void onMousePressed(MouseEvent event) {
         prevX = event.getX();
         prevY = event.getY();
         System.out.println("prevX = " + prevX + ", prevY = " + prevY);
     }
 
-    void handleMouseDragged(MouseEvent event, Canvas dessin) {
+    @FXML
+    public void onMouseDragged(MouseEvent event) {
         double currentX = event.getX();
         double currentY = event.getY();
 
@@ -115,8 +116,5 @@ public class CadreGribouille implements Initializable {
         // Mettre à jour les coordonnées
         prevX = currentX;
         prevY = currentY;
-
     }
-
-
 }
