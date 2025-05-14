@@ -34,22 +34,22 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
             </rowConstraints>
             <children>
-                <HBox prefHeight="100.0" prefWidth="200.0">
+                <HBox fx:id="coordX" prefHeight="100.0" prefWidth="200.0">
                     <children>
                         <Label text="X :" />
-                        <Label text=" 0" />
+                        <Label fx:id="labelX" text=" 0" />
                     </children>
                 </HBox>
-                <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
+                <HBox fx:id="coordY" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
                     <children>
                         <Label text="Y :" />
-                        <Label text=" 0" />
+                        <Label fx:id="labelY" text=" 0" />
                     </children>
                 </HBox>
-                <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
+                <HBox fx:id="epaisseur" layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
                     <children>
                         <Label text="Epaisseur :" />
-                        <Label text=" 0" />
+                        <Label fx:id="labelEpaisseur" text=" 0" />
                     </children>
                 </HBox>
                 <Label text="Outil" GridPane.columnIndex="3" />
@@ -128,31 +128,31 @@
         </MenuBar>
     </top>
     <center>
-        <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <Pane fx:id="mainPane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
             <children>
-                <Canvas height="200.0" width="200.0" />
+                <Canvas fx:id="dessinCanvas" height="200.0" width="200.0" />
             </children>
         </Pane>
     </center>
     <right>
-        <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-            <ColorPicker/>
+        <VBox fx:id="toolsBox" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+            <ColorPicker fx:id="colorPicker"/>
             <TilePane prefColumns="2" prefHeight="200.0" prefRows="4" prefWidth="200.0">
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#ff1f1f" height="50.0" stroke="BLACK"
+                <Rectangle fx:id="redRectangle" arcHeight="1.0" arcWidth="1.0" fill="#ff1f1f" height="50.0" stroke="BLACK"
                            strokeType="INSIDE" width="50.0">
                     <TilePane.margin>
                         <Insets top="5.0"/>
                     </TilePane.margin>
                 </Rectangle>
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#1fff33" height="50.0" layoutX="10.0" layoutY="10.0"
+                <Rectangle fx:id="greenRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fff33" height="50.0" layoutX="10.0" layoutY="10.0"
                            stroke="BLACK" strokeType="INSIDE" width="50.0"/>
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#3c1fff" height="50.0" layoutX="10.0" layoutY="10.0"
+                <Rectangle fx:id="blueRectangle" arcHeight="1.0" arcWidth="1.0" fill="#3c1fff" height="50.0" layoutX="10.0" layoutY="10.0"
                            stroke="BLACK" strokeType="INSIDE" width="50.0"/>
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#1fe9ff" height="50.0" layoutX="10.0" layoutY="10.0"
+                <Rectangle fx:id="cyanRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fe9ff" height="50.0" layoutX="10.0" layoutY="10.0"
                            stroke="BLACK" strokeType="INSIDE" width="50.0"/>
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#f81fff" height="50.0" layoutX="10.0" layoutY="10.0"
+                <Rectangle fx:id="pinkRectangle" arcHeight="1.0" arcWidth="1.0" fill="#f81fff" height="50.0" layoutX="10.0" layoutY="10.0"
                            stroke="BLACK" strokeType="INSIDE" width="50.0"/>
-                <Rectangle arcHeight="1.0" arcWidth="1.0" fill="#e8ff1f" height="50.0" layoutX="10.0" layoutY="10.0"
+                <Rectangle fx:id="yellowRectangle" arcHeight="1.0" arcWidth="1.0" fill="#e8ff1f" height="50.0" layoutX="10.0" layoutY="10.0"
                            stroke="BLACK" strokeType="INSIDE" width="50.0"/>
             </TilePane>
         </VBox>
