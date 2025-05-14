@@ -25,7 +25,7 @@ public class StartGribouille extends Application {
         CadreGribouille controller = fxmlLoader.getController();
         controller.setDessin(dessin);
 
-        stage.setTitle("Cadre Gribouille");
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
 

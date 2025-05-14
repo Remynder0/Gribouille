@@ -3,6 +3,7 @@ package iut.gon.gribouille;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -95,15 +96,19 @@ public class CadreGribouille implements Initializable {
     private Dessin dessinMemoire;
     private Trace traceCourante;
 
-    private double prevX;
-    private double prevY;
+    private final SimpleDoubleProperty prevX = new SimpleDoubleProperty(0);
+    private final SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);
 
-    @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Initialisation des coordonnées
+
+        // Lier les coordonnées aux labels
+        labelX.textProperty().bind(prevX.asString("%.1f"));
+        labelY.textProperty().bind(prevY.asString("%.1f"));
+
+
+        // Gérer le redimensionnement du canvas
         dessin.widthProperty().bind(mainPane.widthProperty());
         dessin.heightProperty().bind(mainPane.heightProperty());
-
         dessin.widthProperty().addListener((observable, oldValue, newValue) -> redessiner());
         dessin.heightProperty().addListener((observable, oldValue, newValue) -> redessiner());
 
@@ -116,13 +121,15 @@ public class CadreGribouille implements Initializable {
 
     @FXML
     public void onMousePressed(MouseEvent event) {
-        prevX = event.getX();
-        prevY = event.getY();
+        prevX.set(event.getX());
+        prevY.set(event.getY());
+
 
         traceCourante = new Trace(
                 1,
                 "BLACK",
-                prevX, prevY
+                prevX.get(), prevY.get()
+
         );
 
         dessinMemoire.addFigure(traceCourante);
@@ -139,7 +146,7 @@ public class CadreGribouille implements Initializable {
         GraphicsContext gc = dessin.getGraphicsContext2D();
         gc.setStroke(Paint.valueOf("BLACK"));
         gc.setLineWidth(1);
-        gc.strokeLine(prevX, prevY, currentX, currentY);
+        gc.strokeLine(prevX.get(), prevY.get(), currentX, currentY);
 
         // Ajoute le nouveau point à la trace courante
         if (traceCourante != null) {
@@ -148,9 +155,17 @@ public class CadreGribouille implements Initializable {
 
 
         // Mettre à jour les coordonnées
-        prevX = currentX;
-        prevY = currentY;
+        prevX.set(currentX);
+        prevY.set(currentY);
+
     }
+
+    @FXML
+    public void onMouseMoved(MouseEvent event) {
+        prevX.set(event.getX());
+        prevY.set(event.getY());
+    }
+
 
     private void redessiner() {
         // Nettoyer le Canvas
