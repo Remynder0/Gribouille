@@ -3,8 +3,10 @@ package iut.gon.gribouille;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -13,6 +15,9 @@ import java.util.Optional;
 
 public class CadreGribouille extends Application {
     private BorderPane contenu;
+
+    private double prevX;
+    private double prevY;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -24,6 +29,14 @@ public class CadreGribouille extends Application {
         stage.setScene(scene);
         stage.show();
 
+        // Récup du Canvas et ajout EventHandler
+        Canvas dessin = (Canvas) scene.lookup("Canvas");
+        if (dessin != null) {
+            dessin.setOnMousePressed(this::handleMousePressed);
+            dessin.setOnMouseDragged(event -> handleMouseDragged(event, dessin));
+
+        }
+
         // Interception de la fermeture de la fenêtre
         stage.setOnCloseRequest(event -> {
             if (!Dialogues.confirmation()) {
@@ -31,6 +44,26 @@ public class CadreGribouille extends Application {
             }
         });
     }
+
+    private void handleMousePressed(MouseEvent event) {
+        prevX = event.getX();
+        prevY = event.getY();
+        System.out.println("prevX = " + prevX + ", prevY = " + prevY);
+    }
+
+    private void handleMouseDragged(MouseEvent event, Canvas dessin) {
+        double currentX = event.getX();
+        double currentY = event.getY();
+
+        // Dessiner
+        dessin.getGraphicsContext2D().strokeLine(prevX, prevY, currentX, currentY);
+
+        // Mettre à jour les coordonnées
+        prevX = currentX;
+        prevY = currentY;
+
+    }
+
 
     public static void main(String[] args) {
         launch(args);
