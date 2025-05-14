@@ -6,8 +6,12 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -34,6 +38,11 @@ public class CadreGribouille extends Application {
         if (dessin != null) {
             dessin.setOnMousePressed(this::handleMousePressed);
             dessin.setOnMouseDragged(event -> handleMouseDragged(event, dessin));
+
+            Pane pane = (Pane) dessin.getParent();
+            pane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> handlePaneMousePressed(event, pane));
+
+
 
         }
 
@@ -63,6 +72,19 @@ public class CadreGribouille extends Application {
         prevY = currentY;
 
     }
+    private void handlePaneMousePressed(MouseEvent event, Pane pane) {
+        if (event.getButton() == MouseButton.SECONDARY) {
+            // cercle de 5 pixels
+            Circle cercle = new Circle(event.getX(), event.getY(), 5, Color.BLACK);
+            cercle.setMouseTransparent(true);
+            pane.getChildren().add(cercle);
+            
+
+            event.consume();
+
+        }
+    }
+
 
 
     public static void main(String[] args) {
