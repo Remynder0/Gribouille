@@ -7,8 +7,12 @@ import javafx.beans.property.ReadOnlyBooleanWrapper;
 import javafx.beans.property.ReadOnlyIntegerProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.RowConstraints;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 /** Le modèle d'un démineur */
@@ -172,5 +176,27 @@ public class ModeleDemineur {
   /** Traduit un userData "String" en un tableau de 3 entiers. */
   public static int[] parseUserData(String userData) {
     return Arrays.stream(userData.split("; *")).mapToInt(Integer::parseInt).toArray();
+  }
+
+  //création des contraintes de colonnes
+  public static List<ColumnConstraints> createColumnConstraints(int nbColonnes) {
+    List<ColumnConstraints> constraints = new ArrayList<>();
+    for (int i = 0; i < nbColonnes; i++) {
+      ColumnConstraints cc = new ColumnConstraints();
+      cc.setPrefWidth(32);
+      constraints.add(cc);
+    }
+    return constraints;
+  }
+
+  //création des contraintes de lignes
+  public static List<RowConstraints> createRowConstraints(int nbLignes) {
+    List<RowConstraints> constraints = new ArrayList<>();
+    for (int i = 0; i < nbLignes; i++) {
+      RowConstraints rc = new RowConstraints();
+      rc.setPrefHeight(32);
+      constraints.add(rc);
+    }
+    return constraints;
   }
 } // public class ModeleDemineur
