@@ -3,12 +3,17 @@ package iut.gon.gribouille.controleurs;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
+import iut.gon.gribouille.outils.Outil;
+import iut.gon.gribouille.outils.OutilCrayon;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import iut.gon.gribouille.outils.Outil;
+import iut.gon.gribouille.outils.OutilCrayon;
+import iut.gon.gribouille.outils.OutilEtoile;
 
 public class Controleur {
     public final Dessin dessin;
@@ -17,6 +22,8 @@ public class Controleur {
     public final SimpleObjectProperty<Color> couleur;
     public final SimpleIntegerProperty epaisseur;
     public Figure figureCourante;
+    public Outil outil;
+
 
     public Controleur() {
         this.dessin = new Dessin();
@@ -25,29 +32,18 @@ public class Controleur {
         this.couleur = new SimpleObjectProperty<>(Color.BLACK);
         this.epaisseur = new SimpleIntegerProperty(1);
         this.figureCourante = null;
+        this.outil = new OutilCrayon(this);
     }
 
 
     public void onMousePressed(MouseEvent event, DessinControleur vue) {
         precX.set(event.getX());
         precY.set(event.getY());
-        figureCourante = new Trace(epaisseur.get(), Paint.valueOf(couleur.get().toString()).toString(), precX.get(), precY.get());
-        dessin.addFigure(figureCourante);
+        outil.onMousePressed(event, vue);
     }
 
     public void onMouseDragged(MouseEvent event, DessinControleur vue) {
-        double currentX = event.getX();
-        double currentY = event.getY();
-
-        vue.trace(precX.get(), precY.get(), currentX, currentY);
-
-        // Ajouter le point à la figure courante
-        if (figureCourante instanceof Trace trace) {
-            trace.addPoint(currentX, currentY);
-        }
-
-        precX.set(currentX);
-        precY.set(currentY);
+        outil.onMouseDragged(event, vue);
     }
 
     public void onMouseMoved(MouseEvent event, DessinControleur vue) {
@@ -58,11 +54,39 @@ public class Controleur {
     public void dessine(DessinControleur vue) {
         vue.efface();
         for (var figure : dessin.getFigures()) {
-            vue.dessineFigure(figure);
+            if (figure instanceof iut.gon.gribouille.modele.Etoile etoile) {
+                var gc = vue.dessin.getGraphicsContext2D();
+                gc.setLineWidth(etoile.getEpaisseur());
+                gc.setStroke(Paint.valueOf(etoile.getCouleur()));
+                var centre = etoile.getCentre();
+                gc.strokeLine(precX.get(), precY.get(), centre.getX(), centre.getY());
+            } else {
+                vue.dessineFigure(figure);
+            }
         }
     }
 
     public boolean onQuitter() {
         return iut.gon.gribouille.Dialogues.confirmation();
+    }
+
+
+    public void onCrayon() {
+        this.outil = new OutilCrayon(this);
+        if (statutController != null) {
+            statutController.setOutilLabel("Crayon");
+        }
+    }
+
+    public void onEtoile() {
+        this.outil = new OutilEtoile(this);
+        if (statutController != null) {
+            statutController.setOutilLabel("Étoile");
+        }
+    }
+
+    private StatutControleur statutController;
+    public void setStatutController(StatutControleur statutController) {
+        this.statutController = statutController;
     }
 }

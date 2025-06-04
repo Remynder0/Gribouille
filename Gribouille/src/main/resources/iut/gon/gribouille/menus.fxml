@@ -56,11 +56,12 @@
                             </RadioMenuItem>
                         </items>
                     </Menu>
-                    <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                    <RadioMenuItem fx:id="crayonMenu" mnemonicParsing="false" text="Crayon">
                         <toggleGroup>
                             <ToggleGroup fx:id="outilsGroup" />
-                        </toggleGroup></RadioMenuItem>
-                    <RadioMenuItem mnemonicParsing="false" text="Etoile" toggleGroup="$outilsGroup" />
+                        </toggleGroup>
+                    </RadioMenuItem>
+                    <RadioMenuItem fx:id="etoileMenu" mnemonicParsing="false" text="Etoile" toggleGroup="$outilsGroup" />
                 </items>
             </Menu>
             <Menu mnemonicParsing="false" text="Aide">
