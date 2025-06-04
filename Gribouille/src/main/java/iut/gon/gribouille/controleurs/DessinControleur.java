@@ -23,8 +23,8 @@ public class DessinControleur {
         root.heightProperty().addListener((obs, oldVal, newVal) -> dessin.setHeight(newVal.doubleValue()));
 
         // Redessine à chaque redimensionnement du Canvas
-        dessin.widthProperty().addListener((obs, oldVal, newVal) -> controleur.dessine(this));
-        dessin.heightProperty().addListener((obs, oldVal, newVal) -> controleur.dessine(this));
+        dessin.widthProperty().addListener((obs, oldVal, newVal) -> redessine());
+        dessin.heightProperty().addListener((obs, oldVal, newVal) -> redessine());
     }
 
     public void efface() {
@@ -51,9 +51,9 @@ public class DessinControleur {
         controleur.onMouseMoved(event, this);
     }
 
-    public void dessineFigure(iut.gon.gribouille.modele.Figure figure) {
+    public void dessineFigure(iut.gon.gribouille.modele.Figure figure, int epaisseur) {
         var gc = dessin.getGraphicsContext2D();
-        gc.setLineWidth(figure.getEpaisseur());
+        setEpaisseur(epaisseur);
         gc.setStroke(Paint.valueOf(figure.getCouleur()));
         var points = figure.getPoints();
         for (int i = 1; i < points.size(); i++) {
@@ -61,5 +61,27 @@ public class DessinControleur {
             var p2 = points.get(i);
             gc.strokeLine(p1.getX(), p1.getY(), p2.getX(), p2.getY());
         }
+    }
+
+    public void dessineEtoile(iut.gon.gribouille.modele.Etoile etoile, double precX, double precY, int epaisseur) {
+        var gc = dessin.getGraphicsContext2D();
+        setEpaisseur(epaisseur);
+        var centre = etoile.getCentre();
+        gc.strokeLine(precX, precY, centre.getX(), centre.getY());
+    }
+
+    public void redessine() {
+        efface();
+        for (var figure : controleur.dessin.getFigures()) {
+            if (figure instanceof iut.gon.gribouille.modele.Etoile etoile) {
+                dessineEtoile(etoile, controleur.precX.get(), controleur.precY.get(), controleur.epaisseur.get());
+            } else {
+                dessineFigure(figure, figure.getEpaisseur());
+            }
+        }
+    }
+
+    public void setEpaisseur(int epaisseur) {
+        dessin.getGraphicsContext2D().setLineWidth(epaisseur);
     }
 }

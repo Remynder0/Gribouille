@@ -34,7 +34,7 @@ public class OutilEtoile extends Outil {
 
         // Efface et redessine l'étoile dynamique
         vue.efface();
-        controleur.dessine(vue);
+        vue.redessine();
 
         // Ajoute un rayon de l'étoile
         vue.trace(centerX, centerY, x, y);

@@ -16,6 +16,7 @@
             <Menu mnemonicParsing="false" text="Outils">
                 <items>
                     <Menu mnemonicParsing="false" text="Épaisseur">
+
                         <items>
                             <RadioMenuItem mnemonicParsing="false" text="1">
                                 <toggleGroup>
@@ -24,36 +25,12 @@
                             </RadioMenuItem>
                             <RadioMenuItem mnemonicParsing="false" text="2" toggleGroup="$epaisseurGroup" />
                             <RadioMenuItem mnemonicParsing="false" text="3" toggleGroup="$epaisseurGroup" />
-                            <RadioMenuItem mnemonicParsing="false" text="4">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup1" />
-                                </toggleGroup>
-                            </RadioMenuItem>
-                            <RadioMenuItem mnemonicParsing="false" text="5">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup2" />
-                                </toggleGroup>
-                            </RadioMenuItem>
-                            <RadioMenuItem mnemonicParsing="false" text="6">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup3" />
-                                </toggleGroup>
-                            </RadioMenuItem>
-                            <RadioMenuItem mnemonicParsing="false" text="7">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup4" />
-                                </toggleGroup>
-                            </RadioMenuItem>
-                            <RadioMenuItem mnemonicParsing="false" text="8">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup5" />
-                                </toggleGroup>
-                            </RadioMenuItem>
-                            <RadioMenuItem mnemonicParsing="false" text="9">
-                                <toggleGroup>
-                                    <ToggleGroup fx:id="epaisseurGroup6" />
-                                </toggleGroup>
-                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="4" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="5" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="6" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="7" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="8" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseurGroup" />
                         </items>
                     </Menu>
                     <RadioMenuItem fx:id="crayonMenu" mnemonicParsing="false" text="Crayon">

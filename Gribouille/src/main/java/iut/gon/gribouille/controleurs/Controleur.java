@@ -51,21 +51,6 @@ public class Controleur {
         precY.set(event.getY());
     }
 
-    public void dessine(DessinControleur vue) {
-        vue.efface();
-        for (var figure : dessin.getFigures()) {
-            if (figure instanceof iut.gon.gribouille.modele.Etoile etoile) {
-                var gc = vue.dessin.getGraphicsContext2D();
-                gc.setLineWidth(etoile.getEpaisseur());
-                gc.setStroke(Paint.valueOf(etoile.getCouleur()));
-                var centre = etoile.getCentre();
-                gc.strokeLine(precX.get(), precY.get(), centre.getX(), centre.getY());
-            } else {
-                vue.dessineFigure(figure);
-            }
-        }
-    }
-
     public boolean onQuitter() {
         return iut.gon.gribouille.Dialogues.confirmation();
     }
@@ -82,6 +67,17 @@ public class Controleur {
         this.outil = new OutilEtoile(this);
         if (statutController != null) {
             statutController.setOutilLabel("Étoile");
+        }
+    }
+
+    public int getEpaisseurCourante() {
+        return this.epaisseur.get();
+    }
+
+    public void setEpaisseur(int epaisseur) {
+        this.epaisseur.set(epaisseur);
+        if (figureCourante != null) {
+            figureCourante = figureCourante.changeEpaisseur(epaisseur);
         }
     }
 
