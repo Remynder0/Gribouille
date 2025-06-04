@@ -33,6 +33,6 @@
                 </children>
             </HBox>
             <Label text="Outil" GridPane.columnIndex="3" />
-            <Label text="Couleur" GridPane.columnIndex="4" />
+            <Label fx:id="labelCouleur" text="Couleur" GridPane.columnIndex="4" />
         </children>
     </GridPane>
