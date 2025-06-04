@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
-
-</AnchorPane>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.CouleursControleur">
+    <ColorPicker fx:id="colorPicker" />
+    <TilePane alignment="TOP_CENTER" hgap="10.0" prefColumns="2" prefHeight="200.0" prefRows="3" prefWidth="150.0">
+        <Rectangle fx:id="redRectangle" arcHeight="1.0" arcWidth="1.0" fill="#ff1f1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
+            <TilePane.margin>
+                <Insets top="5.0" />
+            </TilePane.margin>
+        </Rectangle>
+        <Rectangle fx:id="greenRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fff33" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+        <Rectangle fx:id="blueRectangle" arcHeight="1.0" arcWidth="1.0" fill="#3c1fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+        <Rectangle fx:id="cyanRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fe9ff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+        <Rectangle fx:id="pinkRectangle" arcHeight="1.0" arcWidth="1.0" fill="#f81fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+        <Rectangle fx:id="yellowRectangle" arcHeight="1.0" arcWidth="1.0" fill="#e8ff1f" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+    </TilePane>
+</VBox>

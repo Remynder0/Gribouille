@@ -1,4 +1,22 @@
 package iut.gon.gribouille.controleurs;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+
 public class StatutControleur {
+    @FXML
+    public Label labelX;
+
+    @FXML
+    public Label labelY;
+
+    private Controleur controleur;
+
+    public void setControleur(Controleur controleur) {
+        this.controleur = controleur;
+
+        // Liaison aux propriétés du contrôleur principal
+        labelX.textProperty().bind(controleur.precX.asString());
+        labelY.textProperty().bind(controleur.precY.asString());
+    }
 }

@@ -1,6 +1,7 @@
 package iut.gon.gribouille;
 
 import iut.gon.gribouille.controleurs.Controleur;
+import iut.gon.gribouille.controleurs.GribouilleControleur;
 import iut.gon.gribouille.modele.Dessin;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -19,11 +20,10 @@ public class StartGribouille extends Application {
 
         Controleur controleur = new Controleur();
 
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("CadreGribouille.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Gribouille.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        CadreGribouille cadreGribouille = fxmlLoader.getController();
-        cadreGribouille.initialize(null, null);
-
+        GribouilleControleur gribouille = fxmlLoader.getController();
+        gribouille.setControleur(controleur);
 
         stage.titleProperty().bind(controleur.dessin.nomDuFichierProperty());
         stage.setScene(scene);

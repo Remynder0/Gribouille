@@ -1,14 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<HBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.MenuControleur">
+    <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+            <Menu mnemonicParsing="false" text="Dessin">
+                <items>
+                    <MenuItem mnemonicParsing="false" text="Charger" />
+                    <MenuItem mnemonicParsing="false" text="Sauvegarder" />
+                    <MenuItem mnemonicParsing="false" text="Exporter" />
+                    <SeparatorMenuItem />
+                    <MenuItem mnemonicParsing="false" text="Quitter" onAction="#onQuitte" />                </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Outils">
+                <items>
+                    <Menu mnemonicParsing="false" text="Épaisseur">
+                        <items>
+                            <RadioMenuItem mnemonicParsing="false" text="1">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="2" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="3" toggleGroup="$epaisseurGroup" />
+                            <RadioMenuItem mnemonicParsing="false" text="4">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup1" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="5">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup2" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="6">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup3" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="7">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup4" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="8">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup5" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                            <RadioMenuItem mnemonicParsing="false" text="9">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="epaisseurGroup6" />
+                                </toggleGroup>
+                            </RadioMenuItem>
+                        </items>
+                    </Menu>
+                    <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="outilsGroup" />
+                        </toggleGroup></RadioMenuItem>
+                    <RadioMenuItem mnemonicParsing="false" text="Etoile" toggleGroup="$outilsGroup" />
+                </items>
+            </Menu>
+            <Menu mnemonicParsing="false" text="Aide">
+                <items>
+                    <MenuItem mnemonicParsing="false" text="A propos" />
+                </items>
+            </Menu>
+        </menus>
+    </MenuBar>
+</HBox>
 
-</AnchorPane>

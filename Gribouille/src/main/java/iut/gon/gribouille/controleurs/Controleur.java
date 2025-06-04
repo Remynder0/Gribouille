@@ -24,4 +24,8 @@ public class Controleur {
         this.epaisseur = new SimpleIntegerProperty(1); // épaisseur par défaut
         this.figureCourante = null; // Pas de figure sélectionnée
     }
+
+    public boolean onQuitter() {
+        return iut.gon.gribouille.Dialogues.confirmation();
+    }
 }
