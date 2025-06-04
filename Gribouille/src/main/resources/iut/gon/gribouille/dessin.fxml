@@ -2,7 +2,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.layout.*?>
 
-<Pane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.DessinControleur">
+<Pane fx:id="root" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.DessinControleur">
     <Canvas fx:id="dessin" height="200.0" width="200.0"
             onMousePressed="#onMousePressed"
             onMouseDragged="#onMouseDragged"

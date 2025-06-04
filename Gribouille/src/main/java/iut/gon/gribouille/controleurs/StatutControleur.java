@@ -18,5 +18,7 @@ public class StatutControleur {
         // Liaison aux propriétés du contrôleur principal
         labelX.textProperty().bind(controleur.precX.asString());
         labelY.textProperty().bind(controleur.precY.asString());
+        labelEpaisseur.textProperty().bind(epaisseur.asString());
+        labelCouleur.textProperty().bind(couleur.asString());
     }
 }
