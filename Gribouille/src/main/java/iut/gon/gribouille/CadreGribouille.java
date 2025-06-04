@@ -1,9 +1,7 @@
 package iut.gon.gribouille;
 
+import iut.gon.gribouille.controleurs.Controleur;
 import iut.gon.gribouille.modele.Dessin;
-import iut.gon.gribouille.modele.Figure;
-import iut.gon.gribouille.modele.Trace;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -11,9 +9,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
-import javafx.scene.shape.Rectangle;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -22,88 +18,28 @@ import java.util.ResourceBundle;
 public class CadreGribouille implements Initializable {
 
     @FXML
-    private Rectangle blueRectangle;
-
-    @FXML
-    private ColorPicker colorPicker;
-
-    @FXML
-    private HBox coordX;
-
-    @FXML
-    private HBox coordY;
-
-    @FXML
-    private Rectangle cyanRectangle;
-
-    @FXML
-    private HBox epaisseur;
-
-    @FXML
-    private ToggleGroup epaisseurGroup;
-
-    @FXML
-    private ToggleGroup epaisseurGroup1;
-
-    @FXML
-    private ToggleGroup epaisseurGroup2;
-
-    @FXML
-    private ToggleGroup epaisseurGroup3;
-
-    @FXML
-    private ToggleGroup epaisseurGroup4;
-
-    @FXML
-    private ToggleGroup epaisseurGroup5;
-
-    @FXML
-    private ToggleGroup epaisseurGroup6;
-
-    @FXML
-    private Rectangle greenRectangle;
-
-    @FXML
-    private Label labelEpaisseur;
-
-    @FXML
     private Label labelX;
 
     @FXML
     private Label labelY;
 
     @FXML
-    private ToggleGroup outilsGroup;
-
-    @FXML
-    private Rectangle pinkRectangle;
-
-    @FXML
-    private Rectangle redRectangle;
-
-    @FXML
-    private VBox toolsBox;
-
-    @FXML
-    private Rectangle yellowRectangle;
-
-    @FXML
-    Canvas dessin;
+    private Canvas dessin;
 
     @FXML
     private Pane mainPane;
 
+    private Controleur controleur;
     private Dessin dessinMemoire;
-    private Trace traceCourante;
 
-    private final SimpleDoubleProperty prevX = new SimpleDoubleProperty(0);
-    private final SimpleDoubleProperty prevY = new SimpleDoubleProperty(0);
-
+    @Override
     public void initialize(URL location, ResourceBundle resources) {
 
-        // Lier les coordonnées aux labels
-        labelX.textProperty().bind(prevX.asString("%.1f"));
-        labelY.textProperty().bind(prevY.asString("%.1f"));
+        controleur = new Controleur();
+
+        // Liaison des propriétés
+        labelX.textProperty().bind(controleur.precX.asString("%.1f")); // Mise à jour dynamique du label X
+        labelY.textProperty().bind(controleur.precY.asString("%.1f")); // Mise à jour dynamique du label Y
 
 
         // Gérer le redimensionnement du canvas
@@ -121,20 +57,17 @@ public class CadreGribouille implements Initializable {
 
     @FXML
     public void onMousePressed(MouseEvent event) {
-        prevX.set(event.getX());
-        prevY.set(event.getY());
+        controleur.precX.set(event.getX());
+        controleur.precY.set(event.getY());
 
-
-        traceCourante = new Trace(
-                1,
-                "BLACK",
-                prevX.get(), prevY.get()
-
+        controleur.figureCourante = new iut.gon.gribouille.modele.Trace(
+                controleur.epaisseur.get(), // Épaisseur
+                Paint.valueOf(controleur.couleur.get().toString()).toString(), // Couleur
+                controleur.precX.get(),
+                controleur.precY.get()
         );
 
-        dessinMemoire.addFigure(traceCourante);
-
-        System.out.println("prevX = " + prevX + ", prevY = " + prevY);
+        controleur.dessin.addFigure(controleur.figureCourante);
     }
 
 
@@ -143,47 +76,51 @@ public class CadreGribouille implements Initializable {
         double currentX = event.getX();
         double currentY = event.getY();
 
+        // Dessiner sur le Canvas
         GraphicsContext gc = dessin.getGraphicsContext2D();
-        gc.setStroke(Paint.valueOf("BLACK"));
-        gc.setLineWidth(1);
-        gc.strokeLine(prevX.get(), prevY.get(), currentX, currentY);
+        gc.setStroke(Paint.valueOf(controleur.couleur.get().toString()));
+        gc.setLineWidth(controleur.epaisseur.get());
+        gc.strokeLine(controleur.precX.get(), controleur.precY.get(), currentX, currentY);
 
-        // Ajoute le nouveau point à la trace courante
-        if (traceCourante != null) {
-            traceCourante.addPoint(currentX, currentY);
+
+        // Ajouter le point à la figure courante
+        if (controleur.figureCourante instanceof iut.gon.gribouille.modele.Trace trace) {
+            trace.addPoint(currentX, currentY);
         }
 
 
+
         // Mettre à jour les coordonnées
-        prevX.set(currentX);
-        prevY.set(currentY);
+        controleur.precX.set(currentX);
+        controleur.precY.set(currentY);
+
 
     }
 
     @FXML
     public void onMouseMoved(MouseEvent event) {
-        prevX.set(event.getX());
-        prevY.set(event.getY());
+        controleur.precX.set(event.getX());
+        controleur.precY.set(event.getY());
     }
 
 
-    private void redessiner() {
-        // Nettoyer le Canvas
-        GraphicsContext gc = dessin.getGraphicsContext2D();
-        gc.clearRect(0, 0, dessin.getWidth(), dessin.getHeight());
 
-        // Redessiner toutes les figures
-        for (Figure figure : dessinMemoire.getFigures()) {
-            gc.setLineWidth(figure.getEpaisseur());
-            gc.setStroke(Paint.valueOf(figure.getCouleur()));
-            for (int i = 1; i < figure.getPoints().size(); i++) {
-                double x1 = figure.getPoints().get(i - 1).getX();
-                double y1 = figure.getPoints().get(i - 1).getY();
-                double x2 = figure.getPoints().get(i).getX();
-                double y2 = figure.getPoints().get(i).getY();
-                gc.strokeLine(x1, y1, x2, y2);
+
+        private void redessiner() {
+            // Nettoyer le Canvas
+            GraphicsContext gc = dessin.getGraphicsContext2D();
+            gc.clearRect(0, 0, dessin.getWidth(), dessin.getHeight());
+
+            for (var figure : controleur.dessin.getFigures()) {
+                gc.setLineWidth(figure.getEpaisseur());
+                gc.setStroke(Paint.valueOf(figure.getCouleur()));
+                for (int i = 1; i < figure.getPoints().size(); i++) {
+                    var p1 = figure.getPoints().get(i - 1);
+                    var p2 = figure.getPoints().get(i);
+                    gc.strokeLine(p1.getX(), p1.getY(), p2.getX(), p2.getY());
+                }
             }
         }
-    }
 
-}
+
+    }

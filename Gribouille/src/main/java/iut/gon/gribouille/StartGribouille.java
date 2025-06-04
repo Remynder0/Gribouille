@@ -1,5 +1,6 @@
 package iut.gon.gribouille;
 
+import iut.gon.gribouille.controleurs.Controleur;
 import iut.gon.gribouille.modele.Dessin;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -12,20 +13,19 @@ import java.io.IOException;
 import javafx.application.Application;
 
 public class StartGribouille extends Application {
-    private CadreGribouille controller;
-
 
     @Override
     public void start(Stage stage) throws IOException {
 
-        Dessin dessin = new Dessin();
+        Controleur controleur = new Controleur();
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("CadreGribouille.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        CadreGribouille controller = fxmlLoader.getController();
-        controller.setDessin(dessin);
+        CadreGribouille cadreGribouille = fxmlLoader.getController();
+        cadreGribouille.initialize(null, null);
 
-        stage.titleProperty().bind(dessin.nomDuFichierProperty());
+
+        stage.titleProperty().bind(controleur.dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
 
