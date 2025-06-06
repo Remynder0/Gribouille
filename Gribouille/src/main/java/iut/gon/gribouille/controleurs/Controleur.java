@@ -79,7 +79,25 @@ public class Controleur {
         if (figureCourante != null) {
             figureCourante = figureCourante.changeEpaisseur(epaisseur);
         }
+        if (dessinController != null) {
+            dessinController.redessine();
+        }
     }
+
+    public void setCouleur(String couleur) {
+        this.couleur.set(javafx.scene.paint.Color.web(couleur));
+        if (figureCourante != null) {
+            figureCourante = figureCourante.changeCouleur(couleur);
+        }
+        if (dessinController != null) {
+            dessinController.redessine();
+        }
+    }
+
+
+
+    private DessinControleur dessinController;
+    public void setDessinController(DessinControleur dessinController) { this.dessinController = dessinController; }
 
     private StatutControleur statutController;
     public void setStatutController(StatutControleur statutController) {

@@ -30,6 +30,8 @@ public class GribouilleControleur implements Initializable {
         statutController.setControleur(controleur);
         couleursController.setControleur(controleur);
         dessinController.setControleur(controleur);
+        controleur.setDessinController(dessinController);
+
     }
 
     @Override

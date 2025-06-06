@@ -6,18 +6,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<VBox spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.CouleursControleur">
-    <ColorPicker fx:id="colorPicker" />
+<VBox spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="iut.gon.gribouille.controleurs.CouleursControleur"
+      onMouseClicked="#onMouseClicked">
+ <ColorPicker fx:id="colorPicker" />
     <TilePane alignment="TOP_CENTER" hgap="10.0" prefColumns="2" prefHeight="200.0" prefRows="3" prefWidth="150.0">
         <Rectangle fx:id="redRectangle" arcHeight="1.0" arcWidth="1.0" fill="#ff1f1f" height="50.0" stroke="BLACK" strokeType="INSIDE" width="50.0">
             <TilePane.margin>
                 <Insets top="5.0" />
             </TilePane.margin>
         </Rectangle>
-        <Rectangle fx:id="greenRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fff33" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-        <Rectangle fx:id="blueRectangle" arcHeight="1.0" arcWidth="1.0" fill="#3c1fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-        <Rectangle fx:id="cyanRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fe9ff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-        <Rectangle fx:id="pinkRectangle" arcHeight="1.0" arcWidth="1.0" fill="#f81fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
-        <Rectangle fx:id="yellowRectangle" arcHeight="1.0" arcWidth="1.0" fill="#e8ff1f" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" width="50.0" />
+        <Rectangle fx:id="greenRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fff33" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="1.0" width="50.0" />
+        <Rectangle fx:id="blueRectangle" arcHeight="1.0" arcWidth="1.0" fill="#3c1fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="1.0" width="50.0" />
+        <Rectangle fx:id="cyanRectangle" arcHeight="1.0" arcWidth="1.0" fill="#1fe9ff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="1.0" width="50.0" />
+        <Rectangle fx:id="pinkRectangle" arcHeight="1.0" arcWidth="1.0" fill="#f81fff" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="1.0" width="50.0" />
+        <Rectangle fx:id="yellowRectangle" arcHeight="1.0" arcWidth="1.0" fill="#e8ff1f" height="50.0" layoutX="10.0" layoutY="10.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="1.0" width="50.0" />
     </TilePane>
 </VBox>
