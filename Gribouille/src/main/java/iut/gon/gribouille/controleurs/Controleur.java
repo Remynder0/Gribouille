@@ -10,6 +10,10 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
 import iut.gon.gribouille.outils.OutilEtoile;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
 
 public class Controleur {
     public final Dessin dessin;
@@ -19,9 +23,11 @@ public class Controleur {
     public final SimpleIntegerProperty epaisseur;
     public Figure figureCourante;
     public Outil outil;
+    private Stage primaryStage;
 
 
-    public Controleur() {
+
+    public Controleur( Stage stage) {
         this.dessin = new Dessin();
         this.precX = new SimpleDoubleProperty(0);
         this.precY = new SimpleDoubleProperty(0);
@@ -29,6 +35,8 @@ public class Controleur {
         this.epaisseur = new SimpleIntegerProperty(1);
         this.figureCourante = null;
         this.outil = new OutilCrayon(this);
+        this.primaryStage = stage;
+
     }
 
 
@@ -129,6 +137,25 @@ public class Controleur {
         }
     }
 
+    public void sauvegarde() {
+        FileChooser fileChooser = new FileChooser();
+
+        fileChooser.setTitle("Sauvegarder le dessin");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Fichier Gribouille", "*.gibouille"),
+                new FileChooser.ExtensionFilter("Tous les fichiers", "*.*")
+        );
+
+        File fichierChoisi = fileChooser.showSaveDialog(primaryStage);
+        if (fichierChoisi != null) {
+            if (!fichierChoisi.getName().endsWith(".gribouille")) {
+                fichierChoisi = new File(fichierChoisi.getAbsolutePath() + ".gribouille");
+            }
+
+            dessin.sauveSous(fichierChoisi.getAbsolutePath());
+            dessin.setNomDuFichier(fichierChoisi.getName());
+        }
+    }
 
 
     public DessinControleur dessinController;

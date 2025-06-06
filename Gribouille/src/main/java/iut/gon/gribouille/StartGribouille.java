@@ -19,7 +19,7 @@ public class StartGribouille extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        Controleur controleur = new Controleur();
+        Controleur controleur = new Controleur(stage);
 
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("Gribouille.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
@@ -29,7 +29,6 @@ public class StartGribouille extends Application {
         stage.titleProperty().bind(controleur.dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
-
 
         stage.setOnCloseRequest(event -> {
             if (!Dialogues.confirmation()) {

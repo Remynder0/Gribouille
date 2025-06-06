@@ -8,7 +8,7 @@
             <Menu mnemonicParsing="false" text="Dessin">
                 <items>
                     <MenuItem mnemonicParsing="false" text="Charger" />
-                    <MenuItem mnemonicParsing="false" text="Sauvegarder" />
+                    <MenuItem text="Sauvegarder" onAction="#onSauvegarder"/>
                     <MenuItem mnemonicParsing="false" text="Exporter" />
                     <SeparatorMenuItem />
                     <MenuItem mnemonicParsing="false" text="Quitter" onAction="#onQuitte" />                </items>
