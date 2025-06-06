@@ -1,5 +1,6 @@
 package iut.gon.gribouille.controleurs;
 
+import iut.gon.gribouille.modele.Figure;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
@@ -51,10 +52,10 @@ public class DessinControleur {
         controleur.onMouseMoved(event, this);
     }
 
-    public void dessineFigure(iut.gon.gribouille.modele.Figure figure, int epaisseur) {
+    public void dessineFigure(Figure figure, int epaisseur, String couleur) {
         var gc = dessin.getGraphicsContext2D();
         setEpaisseur(epaisseur);
-        gc.setStroke(Paint.valueOf(figure.getCouleur()));
+        gc.setStroke(Paint.valueOf(couleur));
         var points = figure.getPoints();
         for (int i = 1; i < points.size(); i++) {
             var p1 = points.get(i - 1);
@@ -76,12 +77,17 @@ public class DessinControleur {
             if (figure instanceof iut.gon.gribouille.modele.Etoile etoile) {
                 dessineEtoile(etoile, controleur.precX.get(), controleur.precY.get(), controleur.epaisseur.get());
             } else {
-                dessineFigure(figure, figure.getEpaisseur());
+                String couleur = figure.getCouleur();
+                dessineFigure(figure, figure.getEpaisseur(), couleur);
             }
         }
     }
 
     public void setEpaisseur(int epaisseur) {
         dessin.getGraphicsContext2D().setLineWidth(epaisseur);
+    }
+
+    public void setCouleur(String couleur) {
+        dessin.getGraphicsContext2D().setStroke(Paint.valueOf(couleur));
     }
 }
