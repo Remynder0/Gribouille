@@ -55,6 +55,54 @@ public class Controleur {
         return iut.gon.gribouille.Dialogues.confirmation();
     }
 
+    public void onKeyPressed(String key) {
+        switch (key) {
+            case "1":
+                epaisseur.set(1);
+                break;
+            case "2":
+                epaisseur.set(2);
+                break;
+            case "3":
+                epaisseur.set(3);
+                break;
+            case "4":
+                epaisseur.set(4);
+                break;
+            case "5":
+                epaisseur.set(5);
+                break;
+            case "6":
+                epaisseur.set(6);
+                break;
+            case "7":
+                epaisseur.set(7);
+                break;
+            case "8":
+                epaisseur.set(8);
+                break;
+            case "9":
+                epaisseur.set(9);
+                break;
+            case "r":
+                couleur.set(Color.RED);
+                break;
+            case "b":
+                couleur.set(Color.BLUE);
+                break;
+            case "g":
+                couleur.set(Color.GREEN);
+                break;
+            case "c":
+                outil = new OutilCrayon(this);;
+                break;
+            case "e":
+                outil = new OutilEtoile(this);;
+                break;
+            default:
+                break;
+        }
+    }
 
     public void onCrayon() {
         this.outil = new OutilCrayon(this);

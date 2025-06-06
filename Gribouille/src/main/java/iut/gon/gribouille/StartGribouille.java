@@ -6,6 +6,7 @@ import iut.gon.gribouille.modele.Dessin;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -30,11 +31,14 @@ public class StartGribouille extends Application {
         stage.show();
 
 
-        // Interception de la fermeture de la fenêtre
         stage.setOnCloseRequest(event -> {
             if (!Dialogues.confirmation()) {
                 event.consume();
             }
+        });
+
+        stage.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+            controleur.onKeyPressed(event.getText());
         });
     }
 
