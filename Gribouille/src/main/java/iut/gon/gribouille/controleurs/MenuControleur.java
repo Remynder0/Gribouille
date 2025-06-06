@@ -71,4 +71,11 @@ public class MenuControleur implements Initializable {
             controleur.sauvegarde();
         }
     }
+
+    @FXML
+    public void onCharger(ActionEvent event) {
+        if (controleur != null) {
+            controleur.charge();
+        }
+    }
 }

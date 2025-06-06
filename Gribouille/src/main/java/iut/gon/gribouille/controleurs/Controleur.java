@@ -157,6 +157,32 @@ public class Controleur {
         }
     }
 
+    public void charge() {
+        FileChooser fileChooser = new FileChooser();
+
+        fileChooser.setTitle("Charger un dessin");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Fichier Gribouille", "*.gribouille"),
+                new FileChooser.ExtensionFilter("Tous les fichiers", "*.*")
+        );
+
+        File fichierChoisi = fileChooser.showOpenDialog(primaryStage);
+        if (fichierChoisi != null) {
+            try {
+                dessin.charge(fichierChoisi.getAbsolutePath());
+
+                if (dessinController != null) {
+                    dessinController.efface();
+                    dessinController.redessine();
+                }
+
+                dessin.setNomDuFichier(fichierChoisi.getName());
+            } catch (IllegalArgumentException e) {
+                System.err.println("Erreur lors du chargement : " + e.getMessage());
+            }
+        }
+    }
+
 
     public DessinControleur dessinController;
     public void setDessinController(DessinControleur dessinController) { this.dessinController = dessinController; }
