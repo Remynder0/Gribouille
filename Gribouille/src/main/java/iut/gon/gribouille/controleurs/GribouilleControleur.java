@@ -26,12 +26,15 @@ public class GribouilleControleur implements Initializable {
     public void setControleur(Controleur controleur) {
         this.controleur = controleur;
 
+        // Assurez-vous que tous les sous-contrôleurs reçoivent le contrôleur principal
         menusController.setControleur(controleur);
         statutController.setControleur(controleur);
         couleursController.setControleur(controleur);
         dessinController.setControleur(controleur);
-        controleur.setDessinController(dessinController);
 
+        // Ajoutez ces configurations pour que le "StatutControleur" affiche les changements
+        controleur.setDessinController(dessinController);
+        controleur.setStatutController(statutController);
     }
 
     @Override

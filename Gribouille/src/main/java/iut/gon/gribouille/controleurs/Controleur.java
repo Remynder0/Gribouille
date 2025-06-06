@@ -114,12 +114,13 @@ public class Controleur {
 
     public void changeOutil(Outil nouvelOutil) {
         this.outil = nouvelOutil;
+
         if (figureCourante != null) {
             dessin.addFigure(figureCourante);
             figureCourante = null;
         }
 
-        // Mettre à jour l'interface utilisateur
+        // Mettez à jour l'UI
         if (statutController != null) {
             String outilLabel = (nouvelOutil instanceof OutilCrayon) ? "Crayon"
                     : (nouvelOutil instanceof OutilEtoile) ? "Étoile"
