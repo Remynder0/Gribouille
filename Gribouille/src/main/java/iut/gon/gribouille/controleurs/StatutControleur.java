@@ -31,6 +31,9 @@ public class StatutControleur {
     }
 
     public void setOutilLabel(String nom) {
-        labelOutil.setText(nom);
+        if (labelOutil != null) {
+            labelOutil.setText("Outil : " + nom);
+        }
+
     }
 }

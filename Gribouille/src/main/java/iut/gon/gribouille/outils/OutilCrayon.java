@@ -13,9 +13,9 @@ public class OutilCrayon extends Outil {
 
     @Override
     public void onMousePressed(MouseEvent event, DessinControleur vue) {
+        String couleurActuelle = Paint.valueOf(controleur.couleur.get().toString()).toString();
         controleur.figureCourante = new Trace(
-                controleur.epaisseur.get(),
-                Paint.valueOf(controleur.couleur.get().toString()).toString(),
+                controleur.epaisseur.get(), couleurActuelle,
                 controleur.precX.get(), controleur.precY.get()
         );
         controleur.dessin.addFigure(controleur.figureCourante);
@@ -34,5 +34,10 @@ public class OutilCrayon extends Outil {
 
         controleur.precX.set(currentX);
         controleur.precY.set(currentY);
+
+        // appliquer les changements à la vue (couleur, épaisseur, etc.)
+        vue.efface();
+        vue.redessine();
+
     }
 }

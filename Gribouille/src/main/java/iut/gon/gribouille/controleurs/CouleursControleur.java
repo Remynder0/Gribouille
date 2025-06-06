@@ -5,7 +5,6 @@ import javafx.scene.control.ColorPicker;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.Node;
 
 public class CouleursControleur {
     @FXML
@@ -36,7 +35,7 @@ public class CouleursControleur {
 
             // Appliquer la couleur au contrôleur
             String couleur = ((Paint) rect.getFill()).toString();
-            controleur.setCouleur(couleur);
+            controleur.changeCouleur(couleur);
         }
     }
 }

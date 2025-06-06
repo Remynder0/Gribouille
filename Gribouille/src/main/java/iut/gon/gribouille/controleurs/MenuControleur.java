@@ -49,7 +49,7 @@ public class MenuControleur implements Initializable {
             if (controleur != null && newToggle != null) {
                 RadioMenuItem selected = (RadioMenuItem) newToggle;
                 int value = Integer.parseInt(selected.getText());
-                controleur.setEpaisseur(value);
+                controleur.changeEpaisseur(value);
             }
         });
     }

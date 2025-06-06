@@ -2,7 +2,6 @@ package iut.gon.gribouille.controleurs;
 
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
-import iut.gon.gribouille.modele.Trace;
 import iut.gon.gribouille.outils.Outil;
 import iut.gon.gribouille.outils.OutilCrayon;
 import javafx.beans.property.SimpleDoubleProperty;
@@ -10,9 +9,6 @@ import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.paint.Color;
-import javafx.scene.paint.Paint;
-import iut.gon.gribouille.outils.Outil;
-import iut.gon.gribouille.outils.OutilCrayon;
 import iut.gon.gribouille.outils.OutilEtoile;
 
 public class Controleur {
@@ -57,49 +53,20 @@ public class Controleur {
 
     public void onKeyPressed(String key) {
         switch (key) {
-            case "1":
-                epaisseur.set(1);
-                break;
-            case "2":
-                epaisseur.set(2);
-                break;
-            case "3":
-                epaisseur.set(3);
-                break;
-            case "4":
-                epaisseur.set(4);
-                break;
-            case "5":
-                epaisseur.set(5);
-                break;
-            case "6":
-                epaisseur.set(6);
-                break;
-            case "7":
-                epaisseur.set(7);
-                break;
-            case "8":
-                epaisseur.set(8);
-                break;
-            case "9":
-                epaisseur.set(9);
-                break;
-            case "r":
-                couleur.set(Color.RED);
-                break;
-            case "b":
-                couleur.set(Color.BLUE);
-                break;
-            case "g":
-                couleur.set(Color.GREEN);
-                break;
-            case "c":
-                outil = new OutilCrayon(this);;
-                break;
-            case "e":
-                outil = new OutilEtoile(this);;
-                break;
+            // couleurs
+            case "r": changeCouleur("red"); break;
+            case "b": changeCouleur("blue"); break;
+            case "g": changeCouleur("green"); break;
+
+            // outils
+            case "c": changeOutil(new OutilCrayon(this)); break;
+            case "e": changeOutil(new OutilEtoile(this)); break;
+
+            // épaisseur
             default:
+                if (key.matches("\\d")) {
+                    changeEpaisseur(Integer.parseInt(key));
+                }
                 break;
         }
     }
@@ -122,19 +89,11 @@ public class Controleur {
         return this.epaisseur.get();
     }
 
-    public void setEpaisseur(int epaisseur) {
-        this.epaisseur.set(epaisseur);
-        if (figureCourante != null) {
-            figureCourante = figureCourante.changeEpaisseur(epaisseur);
-        }
-        if (dessinController != null) {
-            dessinController.redessine();
-        }
-    }
 
-    public void setCouleur(String couleur) {
-        this.couleur.set(javafx.scene.paint.Color.web(couleur));
+    public void changeCouleur(String couleur) {
+        this.couleur.set(Color.web(couleur));
         if (figureCourante != null) {
+            dessin.addFigure(figureCourante);
             figureCourante = figureCourante.changeCouleur(couleur);
         }
         if (dessinController != null) {
@@ -142,9 +101,36 @@ public class Controleur {
         }
     }
 
+    public void changeEpaisseur(int epaisseur) {
+        this.epaisseur.set(epaisseur);
+        if (figureCourante != null) {
+            dessin.addFigure(figureCourante);
+            figureCourante = figureCourante.changeEpaisseur(epaisseur);
+        }
+        if (dessinController != null) {
+            dessinController.redessine();
+        }
+    }
+
+    public void changeOutil(Outil nouvelOutil) {
+        this.outil = nouvelOutil;
+        if (figureCourante != null) {
+            dessin.addFigure(figureCourante);
+            figureCourante = null;
+        }
+
+        // Mettre à jour l'interface utilisateur
+        if (statutController != null) {
+            String outilLabel = (nouvelOutil instanceof OutilCrayon) ? "Crayon"
+                    : (nouvelOutil instanceof OutilEtoile) ? "Étoile"
+                    : "Outil inconnu";
+            statutController.setOutilLabel(outilLabel);
+        }
+    }
 
 
-    private DessinControleur dessinController;
+
+    public DessinControleur dessinController;
     public void setDessinController(DessinControleur dessinController) { this.dessinController = dessinController; }
 
     private StatutControleur statutController;

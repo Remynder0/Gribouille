@@ -2,6 +2,7 @@ package iut.gon.gribouille.outils;
 
 import iut.gon.gribouille.controleurs.Controleur;
 import iut.gon.gribouille.controleurs.DessinControleur;
+import iut.gon.gribouille.modele.Etoile;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
 import javafx.scene.input.MouseEvent;
@@ -17,14 +18,13 @@ public class OutilEtoile extends Outil {
 
     @Override
     public void onMousePressed(MouseEvent event, DessinControleur vue) {
-        centerX = controleur.precX.get();
-        centerY = controleur.precY.get();
-        controleur.figureCourante = new Trace(
-                controleur.epaisseur.get(),
-                Paint.valueOf(controleur.couleur.get().toString()).toString(),
-                centerX, centerY
-        );
+        double x = event.getX();
+        double y = event.getY();
+
+        controleur.figureCourante = new Etoile(controleur.epaisseur.get(), controleur.couleur.asString().getValue(), x, y);
         controleur.dessin.addFigure(controleur.figureCourante);
+        centerX = x;
+        centerY = y;
     }
 
     @Override
@@ -33,17 +33,16 @@ public class OutilEtoile extends Outil {
         double y = event.getY();
 
         // Efface et redessine l'étoile dynamique
-        vue.efface();
-        vue.redessine();
-
-        // Ajoute un rayon de l'étoile
-        vue.trace(centerX, centerY, x, y);
-
-        if (controleur.figureCourante instanceof Trace trace) {
-            trace.addPoint(x, y);
+        if (controleur.figureCourante != null) {
+            controleur.figureCourante.addPoint(x, y);
         }
 
+        controleur.dessinController.trace(centerX, centerY, x, y);
         controleur.precX.set(x);
         controleur.precY.set(y);
+
+        // appliquer les changements à la vue (couleur, épaisseur, etc.)
+        vue.efface();
+        vue.redessine();
     }
 }

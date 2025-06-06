@@ -64,21 +64,34 @@ public class DessinControleur {
         }
     }
 
-    public void dessineEtoile(iut.gon.gribouille.modele.Etoile etoile, double precX, double precY, int epaisseur) {
+    public void dessineEtoile(iut.gon.gribouille.modele.Etoile etoile, int epaisseur, String couleur) {
         var gc = dessin.getGraphicsContext2D();
         setEpaisseur(epaisseur);
-        var centre = etoile.getCentre();
-        gc.strokeLine(precX, precY, centre.getX(), centre.getY());
+        gc.setStroke(Paint.valueOf(couleur));
+
+        // Obtient tous les points de l'étoile
+        var points = etoile.getPoints();
+        if (points.size() < 2) return; // Pas assez de points pour dessiner
+
+        // Le centre de l'étoile
+        var centerX = etoile.getCentre().getX();
+        var centerY = etoile.getCentre().getY();
+
+        for (int i = 0; i < points.size(); i++) {
+            var p1 = points.get(i);
+            gc.strokeLine(p1.getX(), p1.getY(), centerX, centerY);
+            controleur.precX.set(p1.getX());
+            controleur.precY.set(p1.getY());
+        }
     }
 
     public void redessine() {
         efface();
         for (var figure : controleur.dessin.getFigures()) {
             if (figure instanceof iut.gon.gribouille.modele.Etoile etoile) {
-                dessineEtoile(etoile, controleur.precX.get(), controleur.precY.get(), controleur.epaisseur.get());
+                dessineEtoile(etoile, etoile.getEpaisseur(), etoile.getCouleur());
             } else {
-                String couleur = figure.getCouleur();
-                dessineFigure(figure, figure.getEpaisseur(), couleur);
+                dessineFigure(figure, figure.getEpaisseur(), figure.getCouleur());
             }
         }
     }
