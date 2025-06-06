@@ -3,6 +3,7 @@ package iut.gon.gribouille;
 import iut.gon.gribouille.controleurs.Controleur;
 import iut.gon.gribouille.controleurs.GribouilleControleur;
 import iut.gon.gribouille.modele.Dessin;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -26,7 +27,15 @@ public class StartGribouille extends Application {
         GribouilleControleur gribouille = fxmlLoader.getController();
         gribouille.setControleur(controleur);
 
-        stage.titleProperty().bind(controleur.dessin.nomDuFichierProperty());
+        stage.titleProperty().bind(
+                Bindings.concat(
+                        Bindings.when(controleur.dessin.estModifieProperty())
+                                .then("*")
+                                .otherwise(""),
+                        controleur.dessin.nomDuFichierProperty()
+                )
+        );
+
         stage.setScene(scene);
         stage.show();
 

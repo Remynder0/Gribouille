@@ -142,7 +142,7 @@ public class Controleur {
 
         fileChooser.setTitle("Sauvegarder le dessin");
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Fichier Gribouille", "*.gibouille"),
+                new FileChooser.ExtensionFilter("Fichier Gribouille", "*.gribouille"),
                 new FileChooser.ExtensionFilter("Tous les fichiers", "*.*")
         );
 
